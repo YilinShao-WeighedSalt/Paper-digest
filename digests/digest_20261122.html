@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head>
+<body style="margin:0;padding:0;background:#f4f4f8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<div style="max-width:700px;margin:0 auto;padding:24px;">
+    <div style="text-align:center;padding:32px 0 24px;">
+        <h1 style="color:#1a1a2e;font-size:28px;margin:0 0 8px;">Weekly Research Digest</h1>
+        <p style="color:#888;font-size:15px;margin:0;">Week of November 22, 2026 &bull; 5 papers</p>
+        <p style="color:#aaa;font-size:13px;margin:8px 0 0;">Top papers in AI, Robotics & Embedded Systems</p>
+    </div>
+    <div style="background:#e8f4f8;border-radius:8px;padding:16px 20px;margin-bottom:24px;font-size:14px;color:#2c6e7e;">
+        <strong>This week's highlights:</strong> 5 papers from top venues, analyzed and summarized for quick reading. Each report is written to be understood without specialized knowledge.
+    </div>
+    
+        <div style="background:#fff;border-radius:8px;padding:28px;margin-bottom:24px;border-left:4px solid #3498db;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+            <div style="margin-bottom:8px;">
+                <span style="background:#3498db;color:#fff;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;">AI/ML</span>
+                <span style="color:#888;font-size:13px;margin-left:12px;">Paper #1</span>
+            </div>
+            <h2 style="color:#1a1a2e;margin:12px 0 8px;font-size:20px;line-height:1.3;">
+                <a href="https://arxiv.org/abs/2611.26629v1" style="color:#1a1a2e;text-decoration:none;">Posterior Matching Distillation</a>
+            </h2>
+            <p style="color:#666;font-size:14px;margin:0 0 4px;">
+                <strong>Authors:</strong> Hidir Yesiltepe, Julius Berner, Arash Vahdat, Pinar Yanardag
+            </p>
+            <p style="color:#666;font-size:14px;margin:0 0 16px;">
+                <strong>Venue:</strong> arXiv Preprint (2026) &nbsp;|&nbsp;
+                <strong>Citations:</strong> 0 &nbsp;|&nbsp;
+                <a href="https://arxiv.org/abs/2611.26629v1" style="color:#3498db;">Read Paper</a> &nbsp;|&nbsp; <a href="https://arxiv.org/pdf/2611.26629v1" style="color:#3498db;">PDF</a>
+            </p>
+            <hr style="border:none;border-top:1px solid #eee;margin:16px 0;">
+            <div style="color:#333;font-size:15px;line-height:1.7;">
+                <h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">The Problem</h3>
+<p style='margin:8px 0;'>The AI tools that turn a sentence into an image or video (think of the systems behind "make me a photo of a cat astronaut") work by starting with random static and cleaning it up over many small steps. That is slow and expensive — sometimes dozens of passes through a giant model for a single picture. To make them fast, engineers "distill" the big slow model into a small quick one. But today's fast versions have a bad habit: they lose variety, churning out near-identical safe-looking results instead of a rich range of options. If you asked for ten different cat astronauts, you might get ten that look almost the same.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">What They Did</h3>
+<p style='margin:8px 0;'>The authors built a new distillation method called <strong>Posterior Matching Distillation (PMD)</strong>. Picture a master chef (the slow, high-quality "teacher") and an apprentice (the fast "student"). Older methods train the apprentice to copy only the chef's single most popular dish, so the apprentice forgets how to make anything else. PMD instead teaches the apprentice to reproduce the chef's <em>entire menu</em> — the full spread of plausible outputs, not just the crowd-pleaser. They pull this off with a mathematical trick: rather than directly matching every possible output (impossible to measure), they match cleverly-weighted averages of the student's guesses against the teacher's, and they prove that getting those averages right across a small range is enough to pin down the whole menu. A bonus is that the student can run at different speeds — a few steps when you want quality, fewer when you want speed — without being retrained.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Key Results</h3>
+<ul style="margin:8px 0;padding-left:20px;">
+<li style="margin-bottom:6px;">Achieved the <strong>best FID score among all 4-step methods</strong> on two leading image generators, SDXL and FLUX.2. (FID measures how close generated images are to the real target distribution — lower is better, and it rewards variety, not just sharpness.)</li>
+<li style="margin-bottom:6px;">Stayed <strong>competitive or best</strong> on how well images match the text prompt and on overall visual quality.</li>
+<li style="margin-bottom:6px;">Did this <strong>without an extra helper network</strong> that rival methods need — a simpler, lighter recipe.</li>
+<li style="margin-bottom:6px;">The same trained student handles <strong>multiple speed settings</strong> out of the box.</li>
+</ul>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Why This Matters</h3>
+<p style='margin:8px 0;'>Faster image and video generation directly cuts the compute cost and energy of running these tools at scale, which is a real line item for any company offering them. The bigger win is keeping diversity: a system that only produces one "average" answer is far less useful for creative work, design, or anything where you want to see options.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Limitations & Honest Take</h3>
+<p style='margin:8px 0;'>This is a brand-new preprint with no independent citations yet, and the gains over existing fast methods are meaningful but incremental, not a leap. It was tested on image models in controlled benchmarks; how it holds up on long video or in messy real-world products is unproven. The "any-step" flexibility is also bounded to the speeds it was trained on.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Bottom Line</h3>
+<p style='margin:8px 0;'>A cleaner way to make fast AI image generators without them going boring and repetitive.</p>
+            </div>
+        </div>
+        <div style="background:#fff;border-radius:8px;padding:28px;margin-bottom:24px;border-left:4px solid #3498db;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+            <div style="margin-bottom:8px;">
+                <span style="background:#3498db;color:#fff;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;">AI/ML</span>
+                <span style="color:#888;font-size:13px;margin-left:12px;">Paper #2</span>
+            </div>
+            <h2 style="color:#1a1a2e;margin:12px 0 8px;font-size:20px;line-height:1.3;">
+                <a href="https://arxiv.org/abs/2611.26627v1" style="color:#1a1a2e;text-decoration:none;">RL Post-Training in Diffusion Transformers Is Activation Steering</a>
+            </h2>
+            <p style="color:#666;font-size:14px;margin:0 0 4px;">
+                <strong>Authors:</strong> Tuna Han Salih Meral, Kaan Oktay, Alec Helbling, Atakan Kara, Duen Horng Chau
+            </p>
+            <p style="color:#666;font-size:14px;margin:0 0 16px;">
+                <strong>Venue:</strong> arXiv Preprint (2026) &nbsp;|&nbsp;
+                <strong>Citations:</strong> 0 &nbsp;|&nbsp;
+                <a href="https://arxiv.org/abs/2611.26627v1" style="color:#3498db;">Read Paper</a> &nbsp;|&nbsp; <a href="https://arxiv.org/pdf/2611.26627v1" style="color:#3498db;">PDF</a>
+            </p>
+            <hr style="border:none;border-top:1px solid #eee;margin:16px 0;">
+            <div style="color:#333;font-size:15px;line-height:1.7;">
+                <h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">The Problem</h3>
+<p style='margin:8px 0;'>After a company trains an image-generating AI, it spends a lot of extra compute "polishing" it with a technique called reinforcement learning — the same family of methods used to fine-tune chatbots — to make it render readable text in images and correctly arrange multiple objects. The assumption has been that this polishing teaches the model genuinely new, complicated behavior. If that assumption is wrong, a lot of money is being spent the hard way.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">What They Did</h3>
+<p style='margin:8px 0;'>The authors asked a deceptively simple question: how much of that expensive polishing could be reproduced by just <strong>permanently nudging a few internal dials</strong> the same way for every single prompt? Picture a sound system with a graphic equalizer. Instead of retraining the whole band for every song, they just slid a fixed set of equalizer sliders into new positions — identical no matter what you play — and checked how much of the improvement that recovered. These "nudge vectors" are tiny: 65 times smaller than the full fine-tuning they were compared against. Crucially, the vectors don't look at the prompt at all; they apply the same constant shift every time.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Key Results</h3>
+<ul style="margin:8px 0;padding-left:20px;">
+<li style="margin-bottom:6px;">The fixed nudges recovered <strong>90% to 96% of the quality gains</strong> of six separately reinforcement-trained image models.</li>
+<li style="margin-bottom:6px;">On two video models, they recovered <strong>90% and even 112%</strong> (matching or beating the full method).</li>
+<li style="margin-bottom:6px;">When trained from scratch with reinforcement learning, the nudges <strong>alone beat</strong> the much larger weight-based method on reading-text accuracy and on a human-preference score.</li>
+<li style="margin-bottom:6px;">All of this with a component holding <strong>65x fewer parameters</strong> than the standard approach.</li>
+</ul>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Why This Matters</h3>
+<p style='margin:8px 0;'>This is a "the expensive thing might be unnecessary" result. It suggests that costly reinforcement polishing mostly <strong>steers the model toward abilities it already quietly had</strong>, rather than teaching new skills. If so, the same gains could be bought far more cheaply, and — just as valuable — the simplicity makes it easier to understand <em>what</em> the polishing actually changes, which is usually a black box.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Limitations & Honest Take</h3>
+<p style='margin:8px 0;'>"Recovering 90% of the reward gains" is measured against the specific scoring systems used to train these models, which don't capture every aspect of real quality — a model can score well and still disappoint in subtle ways. The finding covers a particular family of models and may not generalize to all of them. It's an illuminating diagnosis, not yet a drop-in replacement for production pipelines.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Bottom Line</h3>
+<p style='margin:8px 0;'>Much of the expensive "polish" on AI image generators can be matched by a tiny fixed nudge — hinting the heavy process is mostly steering, not teaching.</p>
+            </div>
+        </div>
+        <div style="background:#fff;border-radius:8px;padding:28px;margin-bottom:24px;border-left:4px solid #3498db;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+            <div style="margin-bottom:8px;">
+                <span style="background:#3498db;color:#fff;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;">AI/ML</span>
+                <span style="color:#888;font-size:13px;margin-left:12px;">Paper #3</span>
+            </div>
+            <h2 style="color:#1a1a2e;margin:12px 0 8px;font-size:20px;line-height:1.3;">
+                <a href="https://arxiv.org/abs/2611.26624v1" style="color:#1a1a2e;text-decoration:none;">PlayCraft: Designing Engaging Games from Agent Play Experience</a>
+            </h2>
+            <p style="color:#666;font-size:14px;margin:0 0 4px;">
+                <strong>Authors:</strong> Weihao Cheng
+            </p>
+            <p style="color:#666;font-size:14px;margin:0 0 16px;">
+                <strong>Venue:</strong> arXiv Preprint (2026) &nbsp;|&nbsp;
+                <strong>Citations:</strong> 0 &nbsp;|&nbsp;
+                <a href="https://arxiv.org/abs/2611.26624v1" style="color:#3498db;">Read Paper</a> &nbsp;|&nbsp; <a href="https://arxiv.org/pdf/2611.26624v1" style="color:#3498db;">PDF</a>
+            </p>
+            <hr style="border:none;border-top:1px solid #eee;margin:16px 0;">
+            <div style="color:#333;font-size:15px;line-height:1.7;">
+                <h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">The Problem</h3>
+<p style='margin:8px 0;'>AI can now generate games you can actually play, but "playable" and "fun" are very different things. What makes a game engaging is a sense of mastery — the satisfying climb from clumsy beginner to skilled player. Designing that curve normally takes humans playing a game over and over and hand-tuning the difficulty, which is slow and expensive. A concrete example: an auto-generated platformer might be trivially easy or brutally unfair, and someone has to play it for hours to find out and fix it.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">What They Did</h3>
+<p style='margin:8px 0;'><strong>PlayCraft</strong> replaces that human grind with two cooperating AI agents in a loop. The first is a <strong>player agent</strong> that actually plays the game by looking at the screen and using the controls, over many attempts, remembering what it learned and writing up a report after each run — what it tried, what worked, where it got stuck. The second is a <strong>crafter agent</strong> that reads those reports like a game designer reading playtest notes. It estimates how good players of different skill levels would do, compares that against an ideal learning curve, diagnoses where the game is too flat or too punishing, and rewrites it to give players more meaningful chances to improve. Then the loop repeats: play, critique, redesign.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Key Results</h3>
+<ul style="margin:8px 0;padding-left:20px;">
+<li style="margin-bottom:6px;">Revised games produced <strong>larger "learning gains"</strong> (players improving more over time) than the original versions.</li>
+<li style="margin-bottom:6px;">They also produced <strong>steeper learning slopes</strong> — players got better faster, a sign of a well-paced challenge.</li>
+<li style="margin-bottom:6px;">PlayCraft <strong>beat the comparison methods</strong> on the averaged scores at every one of three AI-skill settings it was tested across.</li>
+</ul>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Why This Matters</h3>
+<p style='margin:8px 0;'>If a system can automatically tune a game so that skill genuinely grows, it could take a lot of the tedium out of game design — a real help for small indie studios, for educational games where paced difficulty is the whole point, and for the broader push toward AI that generates not just content but <em>good</em> content.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Limitations & Honest Take</h3>
+<p style='margin:8px 0;'>The crucial caveat: "engagement" here is measured by how much an <em>AI player</em> improves, not by whether a human finds the game fun — and those can diverge sharply. This is a single-author preprint with no independent validation yet, and real human playtests are the obvious missing piece. Learning curve is also only one ingredient of fun; story, surprise, and feel aren't captured.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Bottom Line</h3>
+<p style='margin:8px 0;'>Two AI agents — one plays, one redesigns — can automatically retune generated games so skill grows, though "fun to a human" remains unproven.</p>
+            </div>
+        </div>
+        <div style="background:#fff;border-radius:8px;padding:28px;margin-bottom:24px;border-left:4px solid #e74c3c;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+            <div style="margin-bottom:8px;">
+                <span style="background:#e74c3c;color:#fff;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;">ROBOTICS</span>
+                <span style="color:#888;font-size:13px;margin-left:12px;">Paper #4</span>
+            </div>
+            <h2 style="color:#1a1a2e;margin:12px 0 8px;font-size:20px;line-height:1.3;">
+                <a href="https://arxiv.org/abs/2611.26617v1" style="color:#1a1a2e;text-decoration:none;">One Prior, Two Dynamics: Repurposing Video Diffusion Transformers for Self-Supervised Latent Action Learning</a>
+            </h2>
+            <p style="color:#666;font-size:14px;margin:0 0 4px;">
+                <strong>Authors:</strong> Yuxin Jiang, Wenqiang Sun, Jiaqi Li, Yuchao Gu, Lvmin Zhang
+            </p>
+            <p style="color:#666;font-size:14px;margin:0 0 16px;">
+                <strong>Venue:</strong> arXiv Preprint (2026) &nbsp;|&nbsp;
+                <strong>Citations:</strong> 0 &nbsp;|&nbsp;
+                <a href="https://arxiv.org/abs/2611.26617v1" style="color:#e74c3c;">Read Paper</a> &nbsp;|&nbsp; <a href="https://arxiv.org/pdf/2611.26617v1" style="color:#e74c3c;">PDF</a>
+            </p>
+            <hr style="border:none;border-top:1px solid #eee;margin:16px 0;">
+            <div style="color:#333;font-size:15px;line-height:1.7;">
+                <h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">The Problem</h3>
+<p style='margin:8px 0;'>We want robots that can learn by watching ordinary video, since video of the world is cheap and endless. But there's a catch: a video shows you <em>what changed</em> — a cup moved from here to there — but not <em>the action that caused it</em> — the exact hand motion. Teaching a robot to recover those hidden actions from raw footage usually means learning the physics of how things move almost from scratch, which is slow and data-hungry.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">What They Did</h3>
+<p style='margin:8px 0;'>The authors' insight is that we already have models with deep "physical intuition": AI video generators that have watched enormous amounts of footage and learned how scenes evolve over time. Their method, <strong>O²LaF</strong> ("one prior, two dynamics"), takes one such pretrained video model and clones it into two specialists. The first runs the clip and asks "<strong>what action must have happened</strong> between these frames?" (working backward from effect to cause). The second asks "<strong>if this action is taken, what happens next?</strong>" (working forward to predict the result). By forcing the action to pass through a deliberately narrow information bottleneck, the system is pushed to discover compact, reusable descriptions of actions — all without anyone labeling the video. Think of it as reusing a model that already understands how the world moves, instead of teaching that understanding over again.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Key Results</h3>
+<ul style="margin:8px 0;padding-left:20px;">
+<li style="margin-bottom:6px;">Set a <strong>new state of the art</strong> at learning useful actions from just a few examples ("few-shot action probing").</li>
+<li style="margin-bottom:6px;">Enabled <strong>stronger zero-shot transfer</strong> — actions learned in one visual setting carried over to new settings and even different robot bodies without retraining.</li>
+<li style="margin-bottom:6px;">Showed the trick <strong>isn't tied to one kind of model</strong>: it also worked when built on a different type of pretrained system (V-JEPA2), staying competitive.</li>
+<li style="margin-bottom:6px;">Covered both <strong>navigation and robotic manipulation</strong> tasks.</li>
+</ul>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Why This Matters</h3>
+<p style='margin:8px 0;'>Labeled robot demonstrations are expensive and scarce; unlabeled video is everywhere. If robots can extract transferable action skills from cheap footage — and carry them across different robot hardware — it chips away at one of the biggest bottlenecks in robot learning and points to a reusable recipe rather than a one-off.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Limitations & Honest Take</h3>
+<p style='margin:8px 0;'>The results are on research benchmarks, not robots loose in a real kitchen, and the "actions" it learns are abstract internal representations rather than ready-to-run motor commands. Transfer across <em>very</em> different robot bodies is improved but still limited, and this is an unreviewed preprint. The leap from benchmark wins to a robot reliably doing your dishes remains large.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Bottom Line</h3>
+<p style='margin:8px 0;'>Reusing AI video generators as a starting point lets robots learn transferable actions from unlabeled video instead of costly hand-labeled demos.</p>
+            </div>
+        </div>
+        <div style="background:#fff;border-radius:8px;padding:28px;margin-bottom:24px;border-left:4px solid #e74c3c;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+            <div style="margin-bottom:8px;">
+                <span style="background:#e74c3c;color:#fff;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;">ROBOTICS</span>
+                <span style="color:#888;font-size:13px;margin-left:12px;">Paper #5</span>
+            </div>
+            <h2 style="color:#1a1a2e;margin:12px 0 8px;font-size:20px;line-height:1.3;">
+                <a href="https://arxiv.org/abs/2611.26613v1" style="color:#1a1a2e;text-decoration:none;">AgentRoboCritic: Understanding the Capability of Frontier Agents on Direct Robot Control</a>
+            </h2>
+            <p style="color:#666;font-size:14px;margin:0 0 4px;">
+                <strong>Authors:</strong> Yiyang Du, Yuxuan Kuang, Qitao Zhao, Yixuan Wang, Zhanqiu Guo
+            </p>
+            <p style="color:#666;font-size:14px;margin:0 0 16px;">
+                <strong>Venue:</strong> arXiv Preprint (2026) &nbsp;|&nbsp;
+                <strong>Citations:</strong> 0 &nbsp;|&nbsp;
+                <a href="https://arxiv.org/abs/2611.26613v1" style="color:#e74c3c;">Read Paper</a> &nbsp;|&nbsp; <a href="https://arxiv.org/pdf/2611.26613v1" style="color:#e74c3c;">PDF</a>
+            </p>
+            <hr style="border:none;border-top:1px solid #eee;margin:16px 0;">
+            <div style="color:#333;font-size:15px;line-height:1.7;">
+                <h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">The Problem</h3>
+<p style='margin:8px 0;'>The most advanced AI agents can now steer a robot arm directly — issuing the raw numerical commands for how to move, with no human-written shortcuts. The trouble is that the usual report card only shows a single number: did the task succeed or not? That tells you nothing about <em>how</em> the robot succeeded or <em>where</em> it went wrong, which is exactly what you need to make it better. It's like grading a driving test pass/fail with no notes on what the driver did.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">What They Did</h3>
+<p style='margin:8px 0;'>The authors built <strong>AgentRoboCritic</strong>, which turns that one-number grade into a detailed play-by-play. The setup has two roles: the <strong>acting agent</strong> controls the robot but is required to <strong>announce its intention before each move</strong> ("I'm reaching to grip the cup's handle"), and a separate <strong>critic agent</strong> then judges whether that move actually achieved the stated intention and, if not, classifies what failed. Picture a coach reviewing game film, annotating every single play rather than just the final score. To make this reliable and cheap, the team hand-labeled a dataset of nearly <strong>13,000 robot actions</strong> and used it to train an open-source critic model named Muse-Glimmer-30B.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Key Results</h3>
+<ul style="margin:8px 0;padding-left:20px;">
+<li style="margin-bottom:6px;">The fine-grained analysis showed frontier agents are genuinely capable: they can <strong>recover from mid-task slip-ups</strong>, reliably understand what objects are across varied scenes, and handle manipulation tasks they'd never seen without special training.</li>
+<li style="margin-bottom:6px;">It also exposed clear weak spots: the <strong>physical execution</strong> of grasping and precise alignment is a bottleneck, and recovery is <strong>uneven</strong> depending on the type of failure.</li>
+<li style="margin-bottom:6px;">The trained open critic's accuracy at identifying *what kind* of failure occurred jumped from <strong>33% to 74%</strong>.</li>
+<li style="margin-bottom:6px;">Analysis spanned <strong>12 manipulation benchmarks</strong>, validated against a 400-action human-labeled test set.</li>
+</ul>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Why This Matters</h3>
+<p style='margin:8px 0;'>This gives robotics researchers a magnifying glass on robot-controlling AI, replacing a blunt success rate with actionable diagnosis of specific failure modes. Because the dataset and critic model are released openly, other teams can cheaply run the same fine-grained analysis instead of guessing — a practical accelerant for the whole field.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Limitations & Honest Take</h3>
+<p style='margin:8px 0;'>The critic is a useful tool, not an oracle: at 74% accuracy it still misjudges roughly one failure in four. It <em>analyzes</em> behavior rather than directly making robots better, and the work rests on simulation-style benchmarks and a frontier proprietary agent, so conclusions may shift as models and real-world conditions change. Turning these diagnoses into actual control improvements is the next step, not a done deal.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Bottom Line</h3>
+<p style='margin:8px 0;'>A new "coach" framework dissects every move a robot-controlling AI makes, revealing it's smart at planning and recovery but still clumsy at the physical act of grasping.</p>
+            </div>
+        </div>
+    <div style="text-align:center;padding:24px 0;color:#aaa;font-size:12px;">
+        <p>Generated by Paper Digest &bull; Powered by Claude</p>
+    </div>
+</div>
+</body></html>
