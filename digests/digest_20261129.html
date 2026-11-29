@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head>
+<body style="margin:0;padding:0;background:#f4f4f8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<div style="max-width:700px;margin:0 auto;padding:24px;">
+    <div style="text-align:center;padding:32px 0 24px;">
+        <h1 style="color:#1a1a2e;font-size:28px;margin:0 0 8px;">Weekly Research Digest</h1>
+        <p style="color:#888;font-size:15px;margin:0;">Week of November 29, 2026 &bull; 5 papers</p>
+        <p style="color:#aaa;font-size:13px;margin:8px 0 0;">Top papers in AI, Robotics & Embedded Systems</p>
+    </div>
+    <div style="background:#e8f4f8;border-radius:8px;padding:16px 20px;margin-bottom:24px;font-size:14px;color:#2c6e7e;">
+        <strong>This week's highlights:</strong> 5 papers from top venues, analyzed and summarized for quick reading. Each report is written to be understood without specialized knowledge.
+    </div>
+    
+        <div style="background:#fff;border-radius:8px;padding:28px;margin-bottom:24px;border-left:4px solid #3498db;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+            <div style="margin-bottom:8px;">
+                <span style="background:#3498db;color:#fff;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;">AI/ML</span>
+                <span style="color:#888;font-size:13px;margin-left:12px;">Paper #1</span>
+            </div>
+            <h2 style="color:#1a1a2e;margin:12px 0 8px;font-size:20px;line-height:1.3;">
+                <a href="https://arxiv.org/abs/2611.34944v1" style="color:#1a1a2e;text-decoration:none;">AnyCam: Anything Can Represent Camera for Video Generation</a>
+            </h2>
+            <p style="color:#666;font-size:14px;margin:0 0 4px;">
+                <strong>Authors:</strong> Weijie Lyu, Zhixin Shu, Yuntian Ke, Ming-Hsuan Yang
+            </p>
+            <p style="color:#666;font-size:14px;margin:0 0 16px;">
+                <strong>Venue:</strong> arXiv Preprint (2026) &nbsp;|&nbsp;
+                <strong>Citations:</strong> 0 &nbsp;|&nbsp;
+                <a href="https://arxiv.org/abs/2611.34944v1" style="color:#3498db;">Read Paper</a> &nbsp;|&nbsp; <a href="https://arxiv.org/pdf/2611.34944v1" style="color:#3498db;">PDF</a>
+            </p>
+            <hr style="border:none;border-top:1px solid #eee;margin:16px 0;">
+            <div style="color:#333;font-size:15px;line-height:1.7;">
+                <h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">The Problem</h3>
+<p style='margin:8px 0;'>AI tools can now generate and edit video, and one prized feature is "moving the camera" through a scene after the fact. But the most natural move of all — circling around an object to see its other side — is exactly the one today's tools get wrong. Picture an online furniture store that wants to spin a sofa around from a single short clip: current methods smear, warp, or invent the parts they never saw.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">What They Did</h3>
+<p style='margin:8px 0;'>The clever idea is to stop describing the camera directly. Telling the AI "the camera is here, pointing there" is ambiguous in ordinary video (you can't tell a small nearby object from a big far one), and feeding it raw 3D geometry falls apart the moment you swing far around. Instead, the team plants an "anchor object" in the scene, builds a quick 3D model of just that one object, and renders the anchor along the path they want the camera to travel. The anchor becomes a visual stand-in for the camera — think of a cardboard arrow you physically slide around a tabletop so a child always knows where to look from. A video "diffusion" model (an AI that repaints each frame, having learned from huge numbers of examples how scenes look from new angles) then transfers the original clip's content and motion onto that new viewpoint. A key engineering detail — they call it the "H-Concat layout" — lines up the source frames and the target frames in time so the model can keep motion consistent and be squeezed down for speed. They also distilled this into a faster streaming version, AnyCam-AR, that can produce frames on the fly for interactive control rather than waiting for a slow batch render.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Key Results</h3>
+<ul style="margin:8px 0;padding-left:20px;">
+<li style="margin-bottom:6px;">Beats existing camera-control and 3D-reconstruction methods on both how accurately it follows the requested camera path and how good the result looks, across varied datasets and trajectories.</li>
+<li style="margin-bottom:6px;">Handles large viewpoint changes (going well around an object) that break prior approaches, because the anchor signal is "scale-aware" and shows the full object rather than a fragile depth guess.</li>
+<li style="margin-bottom:6px;">Was successfully compressed into a few-step streaming generator — a step toward real-time, on-the-fly camera control rather than slow offline rendering.</li>
+</ul>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Why This Matters</h3>
+<p style='margin:8px 0;'>If you can reliably re-view a scene from a new angle without rebuilding it in 3D, a lot of expensive work gets cheaper: product photography that spins any item from one clip, film pre-visualization, VR/AR content, and generating training footage for robots. It lowers the bar from "studio capture" to "one ordinary video."</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Limitations & Honest Take</h3>
+<p style='margin:8px 0;'>This is a brand-new preprint with zero citations, so it has not yet been vetted by other researchers, and the "performs favorably" claims are on the authors' own benchmarks. It also depends on having a clear anchor object to reconstruct, so scenes without an obvious central subject may not benefit, and it was trained on specific kinds of paired-video captures that may not cover everything in the wild.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Bottom Line</h3>
+<p style='margin:8px 0;'>A neat trick — using an object in the scene as a stand-in for the camera — lets AI realistically spin a video around that object from new angles.</p>
+            </div>
+        </div>
+        <div style="background:#fff;border-radius:8px;padding:28px;margin-bottom:24px;border-left:4px solid #3498db;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+            <div style="margin-bottom:8px;">
+                <span style="background:#3498db;color:#fff;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;">AI/ML</span>
+                <span style="color:#888;font-size:13px;margin-left:12px;">Paper #2</span>
+            </div>
+            <h2 style="color:#1a1a2e;margin:12px 0 8px;font-size:20px;line-height:1.3;">
+                <a href="https://arxiv.org/abs/2611.34943v1" style="color:#1a1a2e;text-decoration:none;">Tracking Any Point with Agentic Visual Reasoning</a>
+            </h2>
+            <p style="color:#666;font-size:14px;margin:0 0 4px;">
+                <strong>Authors:</strong> Xuweiyi Chen, Jin Yao, Linzhan Mou, Lei Gong, Di Liu
+            </p>
+            <p style="color:#666;font-size:14px;margin:0 0 16px;">
+                <strong>Venue:</strong> arXiv Preprint (2026) &nbsp;|&nbsp;
+                <strong>Citations:</strong> 0 &nbsp;|&nbsp;
+                <a href="https://arxiv.org/abs/2611.34943v1" style="color:#3498db;">Read Paper</a> &nbsp;|&nbsp; <a href="https://arxiv.org/pdf/2611.34943v1" style="color:#3498db;">PDF</a>
+            </p>
+            <hr style="border:none;border-top:1px solid #eee;margin:16px 0;">
+            <div style="color:#333;font-size:15px;line-height:1.7;">
+                <h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">The Problem</h3>
+<p style='margin:8px 0;'>Following one specific physical point — say the exact tip of a screw, or a freckle on someone's hand — across every frame of a video sounds trivial but is a genuine building block for robotics, sports analysis, and video editing. It gets hard fast when the point slips behind something and comes back, or when lighting and angle change its appearance. A robot that loses track of the bottle cap it was turning, or an effects artist who has to re-pin a tracker by hand every few frames, both feel this pain.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">What They Did</h3>
+<p style='margin:8px 0;'>The team took a general "vision-language model" — an AI that can both look at images and reason about them in words, the same family as the chat assistants people use — and turned it into an agent that works a case like a detective instead of blurting one answer. It makes a first guess about where the tracked point is, then decides on its own what to zoom in on or re-examine, uses what it finds to double-check that it's still the same physical point, and refines its answer. They ran this on a very capable model they refer to as "GPT-6 Astra." Crucially, the agent can also re-find a point after it has disappeared and reconnect tracks that had been broken into pieces — which let them assemble a large new dataset, EgoTAP-4D, of 3D point paths in long first-person ("egocentric") videos.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Key Results</h3>
+<ul style="margin:8px 0;padding-left:20px;">
+<li style="margin-bottom:6px;">Beats specialized, purpose-built tracking models at both pinpointing the point and judging whether it's currently visible — with no tracking-specific training added.</li>
+<li style="margin-bottom:6px;">On points that disappear and later reappear, its answers approach the level of agreement you'd get between two humans.</li>
+<li style="margin-bottom:6px;">The new EgoTAP-4D dataset isn't just a byproduct: adding it to existing training improves other systems' 3D tracking too.</li>
+</ul>
+<p style='margin:8px 0;'>The reason this is hard for such a model is worth spelling out: chat-style AIs are good at recognizing <em>what</em> is in a picture ("that's a screwdriver"), but tracking demands <em>where</em>, down to the exact pixel of one surface point, held consistent even as that point changes appearance or vanishes entirely. Teaching the model to actively gather its own evidence, rather than answer in one glance, is what closes that gap.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Why This Matters</h3>
+<p style='margin:8px 0;'>This is a striking example of a general-purpose reasoning AI beating hand-crafted specialists at a precise, pixel-level job simply by thinking it through step by step. If that holds up, it points toward simpler, more flexible vision systems that don't need a bespoke model for every narrow task — and the released dataset is a reusable public good for the whole field.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Limitations & Honest Take</h3>
+<p style='margin:8px 0;'>The approach leans on a very powerful model that is likely slow and expensive to run, possibly proprietary, so it's unclear whether this can work in real time or on modest hardware. Reasoning step by step over a video is inherently costlier than a one-shot specialist, which matters for anything live, like a robot acting in the moment.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Bottom Line</h3>
+<p style='margin:8px 0;'>A reasoning AI agent beats purpose-built trackers at following a point through a video, just by carefully thinking it through.</p>
+            </div>
+        </div>
+        <div style="background:#fff;border-radius:8px;padding:28px;margin-bottom:24px;border-left:4px solid #3498db;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+            <div style="margin-bottom:8px;">
+                <span style="background:#3498db;color:#fff;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;">AI/ML</span>
+                <span style="color:#888;font-size:13px;margin-left:12px;">Paper #3</span>
+            </div>
+            <h2 style="color:#1a1a2e;margin:12px 0 8px;font-size:20px;line-height:1.3;">
+                <a href="https://arxiv.org/abs/2611.34942v1" style="color:#1a1a2e;text-decoration:none;">Spectrum Adaptation of AI-Native Autoencoder Communications with Transfer Learning</a>
+            </h2>
+            <p style="color:#666;font-size:14px;margin:0 0 4px;">
+                <strong>Authors:</strong> Yalin E. Sagduyu, Tugba Erpek
+            </p>
+            <p style="color:#666;font-size:14px;margin:0 0 16px;">
+                <strong>Venue:</strong> arXiv Preprint (2026) &nbsp;|&nbsp;
+                <strong>Citations:</strong> 0 &nbsp;|&nbsp;
+                <a href="https://arxiv.org/abs/2611.34942v1" style="color:#3498db;">Read Paper</a> &nbsp;|&nbsp; <a href="https://arxiv.org/pdf/2611.34942v1" style="color:#3498db;">PDF</a>
+            </p>
+            <hr style="border:none;border-top:1px solid #eee;margin:16px 0;">
+            <div style="color:#333;font-size:15px;line-height:1.7;">
+                <h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">The Problem</h3>
+<p style='margin:8px 0;'>Every wireless device — your phone, a smart sensor, a satellite link — turns your data into radio signals using a stack of hand-engineered steps. A newer idea is to let AI design that whole process end to end, which can be more efficient. The catch: an AI trained for clean lab conditions falls apart on messy real-world airwaves (signals that fade in and out, plus imperfect hardware), and retraining it from scratch for every new situation wastes time and battery — a real problem for a small sensor running on a coin cell.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">What They Did</h3>
+<p style='margin:8px 0;'>They set up the radio link as an "autoencoder," a pair of AIs trained together: one at the transmitter squashes your message into a compact signal, and a matching one at the receiver reconstructs the message from whatever arrives. When the environment changes, instead of retraining both AIs entirely, they fine-tune only a few carefully chosen inner layers and freeze the rest — like keeping a fluent speaker's whole knowledge of a language intact and only adjusting their accent for a noisy room. They even treat "which layers are worth updating" as a budget problem: with limited time and energy to spend, find the handful of adjustments that buy the most improvement. The intuition is that the deep middle layers have learned the hard part — the geometry of how to encode and decode a message robustly — and that knowledge stays valid; it's mainly the "front ends" that touch the raw, messy signal that need to be retuned when the environment shifts. So they keep the expensive-to-learn core frozen and spend their update budget on the cheap, high-impact edges.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Key Results</h3>
+<ul style="margin:8px 0;padding-left:20px;">
+<li style="margin-bottom:6px;">Confirmed the danger: a system trained only on clean (idealized) channels works great in matched conditions but degrades severely on realistic fading with hardware imperfections.</li>
+<li style="margin-bottom:6px;">Updating only a small, well-chosen subset of layers erased the stubborn "error floor" and came close to the accuracy of fully retraining everything.</li>
+<li style="margin-bottom:6px;">That partial update cut training time, computation, energy use, and the fraction of the model that had to change — exactly what a low-power device needs.</li>
+</ul>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Why This Matters</h3>
+<p style='margin:8px 0;'>This is about making "AI-designed radios" actually practical on the battery-powered edge devices where they'd be most valuable. Being able to adapt quickly and cheaply to new spectrum conditions is directly relevant to next-generation 6G networks, the Internet of Things, and satellite communications, where devices face constantly shifting conditions and can't afford heavy retraining.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Limitations & Honest Take</h3>
+<p style='margin:8px 0;'>This work is based on channel models and simulation, not a deployment on real radio hardware, so real-world gains remain to be demonstrated. The partial-update approach "approaches" full retraining rather than matching it exactly, and how much you save depends on the specific channel conditions they tested.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Bottom Line</h3>
+<p style='margin:8px 0;'>Retune just a few layers, not the entire AI radio, to adapt wireless links to real-world conditions quickly and cheaply.</p>
+            </div>
+        </div>
+        <div style="background:#fff;border-radius:8px;padding:28px;margin-bottom:24px;border-left:4px solid #27ae60;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+            <div style="margin-bottom:8px;">
+                <span style="background:#27ae60;color:#fff;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;">EMBEDDED SYSTEMS</span>
+                <span style="color:#888;font-size:13px;margin-left:12px;">Paper #4</span>
+            </div>
+            <h2 style="color:#1a1a2e;margin:12px 0 8px;font-size:20px;line-height:1.3;">
+                <a href="https://arxiv.org/abs/2611.34940v1" style="color:#1a1a2e;text-decoration:none;">LuxAvatar: Real-Time Relightable Head Avatars via Causal Neural Shading of 3D Intrinsic Proxies</a>
+            </h2>
+            <p style="color:#666;font-size:14px;margin:0 0 4px;">
+                <strong>Authors:</strong> Yipengjing Sun, Chenyang Wang, Boyao Zhou, Jiapeng Zhu, Ka Leong Cheng
+            </p>
+            <p style="color:#666;font-size:14px;margin:0 0 16px;">
+                <strong>Venue:</strong> arXiv Preprint (2026) &nbsp;|&nbsp;
+                <strong>Citations:</strong> 0 &nbsp;|&nbsp;
+                <a href="https://arxiv.org/abs/2611.34940v1" style="color:#27ae60;">Read Paper</a> &nbsp;|&nbsp; <a href="https://arxiv.org/pdf/2611.34940v1" style="color:#27ae60;">PDF</a>
+            </p>
+            <hr style="border:none;border-top:1px solid #eee;margin:16px 0;">
+            <div style="color:#333;font-size:15px;line-height:1.7;">
+                <h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">The Problem</h3>
+<p style='margin:8px 0;'>A convincing digital stand-in of your face needs two things that rarely come together: it must move the way you do, and it must be lit to match wherever it's "placed" — your avatar should glow warm in a sunset scene and cool under office lights. Normally that takes elaborate camera rigs and slow, offline rendering. The dream is simpler: hand the system one ordinary selfie and have it produce a live, correctly lit, animated head — for a video call where your avatar matches the lighting of the room you appear in.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">What They Did</h3>
+<p style='margin:8px 0;'>From a single portrait, LuxAvatar builds a controllable 3D stand-in of the head that deliberately separates two things: the shape and pose of the face, and how its skin reflects light. On top of that sits a neural "shader" — an AI that paints realistic lighting directly onto the face rather than computing all the physics of light bouncing, which is what usually makes this slow. To hit real-time speeds, they used a technique called distillation: a big, slow, very high-quality "teacher" model is compressed into a fast two-step "student" that keeps most of the quality while running quickly. They then fine-tuned it on a custom dataset of real faces filmed under controlled lighting so it specializes in human heads. Two design choices do the heavy lifting here. First, separating shape from reflectance means you can move the face and change the light independently, instead of baking them together as most one-shot methods do. Second, treating the lighting step as a "causal" process — one that only ever looks at frames it has already produced, never peeking ahead — is what makes live streaming possible, because the system never has to wait for the rest of a clip before rendering the current frame.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Key Results</h3>
+<ul style="margin:8px 0;padding-left:20px;">
+<li style="margin-bottom:6px;">Produces real-time, streaming animation and relighting of a head from just one photo.</li>
+<li style="margin-bottom:6px;">Outperforms the previous best methods on visual realism, how well the motion is controlled, and how accurate the lighting looks.</li>
+<li style="margin-bottom:6px;">Keeps delay low by distilling the heavy relighting model down to a quick two-step generator, rather than relying on many slow steps.</li>
+</ul>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Why This Matters</h3>
+<p style='margin:8px 0;'>Believable, well-lit avatars without a studio would matter for video calls and telepresence, virtual film production, games, and VR. The genuinely hard combination here is doing it in real time and from a single image at once — most prior work could manage one of those but not both together.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Limitations & Honest Take</h3>
+<p style='margin:8px 0;'>It handles heads and faces only, and "real-time" here almost certainly assumes a capable GPU rather than a phone, so everyday mobile use isn't proven. Because it's tuned on a specific dataset, how well it holds up on unusual faces or extreme lighting is untested — and realistic, relightable face generation inevitably raises deepfake and consent concerns that will need guardrails.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Bottom Line</h3>
+<p style='margin:8px 0;'>It turns a single selfie into a live, relightable 3D head that renders in real time.</p>
+            </div>
+        </div>
+        <div style="background:#fff;border-radius:8px;padding:28px;margin-bottom:24px;border-left:4px solid #e74c3c;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+            <div style="margin-bottom:8px;">
+                <span style="background:#e74c3c;color:#fff;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;">ROBOTICS</span>
+                <span style="color:#888;font-size:13px;margin-left:12px;">Paper #5</span>
+            </div>
+            <h2 style="color:#1a1a2e;margin:12px 0 8px;font-size:20px;line-height:1.3;">
+                <a href="https://arxiv.org/abs/2611.34936v1" style="color:#1a1a2e;text-decoration:none;">DexLink: Synthesizing Dexterous Behaviors from Chained Hand-object Poses</a>
+            </h2>
+            <p style="color:#666;font-size:14px;margin:0 0 4px;">
+                <strong>Authors:</strong> Meenal Parakh, Deep Patel, Beining Han, Jia Deng
+            </p>
+            <p style="color:#666;font-size:14px;margin:0 0 16px;">
+                <strong>Venue:</strong> arXiv Preprint (2026) &nbsp;|&nbsp;
+                <strong>Citations:</strong> 0 &nbsp;|&nbsp;
+                <a href="https://arxiv.org/abs/2611.34936v1" style="color:#e74c3c;">Read Paper</a> &nbsp;|&nbsp; <a href="https://arxiv.org/pdf/2611.34936v1" style="color:#e74c3c;">PDF</a>
+            </p>
+            <hr style="border:none;border-top:1px solid #eee;margin:16px 0;">
+            <div style="color:#333;font-size:15px;line-height:1.7;">
+                <h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">The Problem</h3>
+<p style='margin:8px 0;'>Getting a robot hand to manipulate objects with any finesse — open a jar, hand a tool to a person, turn a knob — is one of robotics' stubborn challenges. The usual options are both unsatisfying: either collect mountains of human demonstrations (slow and hard to scale to every object and task), or let the robot learn from a generic reward signal that gives you almost no say in how the hand actually moves. For a home or warehouse robot expected to handle endless unfamiliar objects, neither scales.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">What They Did</h3>
+<p style='margin:8px 0;'>DexLink starts from a few reusable "interaction templates" — sparse snapshots of a hand gripping and moving an object at the key moments of a task, like a handful of frames from a how-to sketch rather than a full video. Given the waypoints of a new task, it reshapes those templates to fit the actual object in front of it, carefully preserving the spatial relationship between hand and object (so a grip meant for a mug still makes sense on a larger mug). It chains those reshaped snapshots into a rough reference motion, then uses "residual reinforcement learning" — the robot practices in simulation, learning the small corrections needed to turn that rough sketch into a smooth, reliable skill that reacts to what's actually happening. The word "residual" is the clever part: rather than learning the whole motion from a blank slate (which is slow and often produces weird, flailing behavior), the robot only has to learn the <em>difference</em> between the rough template and a motion that actually works. Starting from a decent sketch means far less trial and error, and it keeps the final behavior close to the human-intended grasp instead of whatever shortcut the robot might otherwise stumble into.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Key Results</h3>
+<ul style="margin:8px 0;padding-left:20px;">
+<li style="margin-bottom:6px;">Works across a wide range: single-hand tasks, two-handed (bimanual) tasks, objects with moving parts, and dynamic motions.</li>
+<li style="margin-bottom:6px;">Gives fine-grained control over timing, the type of grasp, and how the task is carried out — all without collecting object-specific human demonstrations.</li>
+<li style="margin-bottom:6px;">The templates transfer reliably across different object sizes, specific instances, and whole categories, and the approach matches the performance of methods that depend on dense reference tracking.</li>
+<li style="margin-bottom:6px;">Policies trained purely in simulation showed promising "zero-shot" transfer to the real world — working without extra real-world tuning.</li>
+</ul>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Why This Matters</h3>
+<p style='margin:8px 0;'>This offers a scalable and controllable path to dexterous manipulation: reuse a small library of hand-pose templates instead of gathering fresh human demos for every object. That combination of control and reuse is exactly what general-purpose robots in homes, labs, and warehouses will need to handle the long tail of objects they'll encounter.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Limitations & Honest Take</h3>
+<p style='margin:8px 0;'>The bulk of the results are in simulation, and real-world transfer is described as "showing promise" rather than proven at scale, where friction, sensor noise, and contact physics bite hardest. It also still requires a person to design the interaction templates and specify task waypoints, so it reduces the human effort rather than removing it entirely.</p>
+<h3 style="color:#2c3e50;font-size:16px;margin:20px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px;">Bottom Line</h3>
+<p style='margin:8px 0;'>Reusable hand-pose "templates" plus practice in simulation teach robot hands a variety of skills without piles of human demonstrations.</p>
+            </div>
+        </div>
+    <div style="text-align:center;padding:24px 0;color:#aaa;font-size:12px;">
+        <p>Generated by Paper Digest &bull; Powered by Claude</p>
+    </div>
+</div>
+</body></html>
